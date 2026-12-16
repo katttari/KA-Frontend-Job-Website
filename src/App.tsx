@@ -1,7 +1,6 @@
 import { Flex } from "@mantine/core";
-import "./App.css";
 import { Header } from "./components/Header/Header";
-import { VacanciesPage } from "./pages/VacanciesPage";
+import { VacanciesPage } from "./pages/VacanciesPage/VacanciesPage";
 
 function App() {
   return (

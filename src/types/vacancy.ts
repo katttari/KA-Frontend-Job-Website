@@ -26,4 +26,11 @@ export interface Vacancy {
   experience: string;
 }
 
+export interface VacancyFilters {
+  page: number;
+  search: string;
+  city: string;
+  skills: string[];
+}
+
 export type VacancySpace = "office" | "remote" | "hybrid";

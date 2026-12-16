@@ -1,15 +1,9 @@
 import { Pagination } from "@mantine/core";
 
 export interface VacanciesPaginationProps {
-  totalPages?: number;
-  page?: number;
-  onPageChange?: (nextPage: number) => void;
-  // currentPage: 1;
-  // totalPages: 10;
-  // totalItems: 100;
-  // itemsPerPage: 10;
-  // hasNextPage: true;
-  // hasPrevPage: false;
+  totalPages: number;
+  page: number;
+  onPageChange: (nextPage: number) => void;
 }
 
 export const VacanciesPagination = ({
@@ -17,7 +11,7 @@ export const VacanciesPagination = ({
   page,
   onPageChange,
 }: VacanciesPaginationProps) => {
-  if (!totalPages || totalPages <= 1) {
+  if ( totalPages <= 1) {
     return null;
   }
   return (

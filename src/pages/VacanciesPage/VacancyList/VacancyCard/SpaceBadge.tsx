@@ -1,10 +1,10 @@
 import { Badge } from "@mantine/core";
-import type { VacancySpace } from "../../../../types/types";
+import type { VacancySpace } from "../../../../types/vacancy";
 import {
+  isKnownSpace,
   vacancySpaceStyles,
   defaultSpaceStyle,
-  isKnownSpace,
-} from "./SpaceFormatters";
+} from "./spaceFormatters";
 
 export interface SpaceBadgeProps {
   space: VacancySpace;

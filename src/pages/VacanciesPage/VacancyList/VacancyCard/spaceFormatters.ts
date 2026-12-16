@@ -1,4 +1,4 @@
-import type { VacancySpace } from "../../../../types/types";
+import type { VacancySpace } from "../../../../types/vacancy";
 
 export interface SpaceBadgeStyle {
   label: string;

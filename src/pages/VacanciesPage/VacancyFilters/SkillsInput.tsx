@@ -9,33 +9,32 @@ import {
 } from "@mantine/core";
 import { IconPlus, IconX } from "@tabler/icons-react";
 import { useState } from "react";
-import { useAppSelector, useAppDispatch } from "../../../../store/store";
-import {
-  removeSkills,
-  selectSkills,
-  setSkills,
-} from "../../../../store/vacanciesSlice";
 
-export interface SkillsFiltersInputProps {}
+export interface SkillsInputProps {
+  skills: string[];
+  onAddSkill: (skill: string) => void;
+  onRemoveSkill: (skill: string) => void;
+}
 
-export const SkillsFiltersInput = ({}: SkillsFiltersInputProps) => {
-  const skills = useAppSelector(selectSkills);
-  const dispatch = useAppDispatch();
-
+export const SkillsInput = ({
+  skills,
+  onAddSkill,
+  onRemoveSkill,
+}: SkillsInputProps) => {
   const [inputValue, setInputValue] = useState("");
 
-  const handleAddSkill = (newSkill: string) => {
-    const newSkillTrimmed = newSkill.trim();
+  const handleAddSkill = () => {
+    const newSkillTrimmed = inputValue.trim();
     if (!newSkillTrimmed) return;
 
-    dispatch(setSkills({ value: newSkillTrimmed }));
+    onAddSkill(newSkillTrimmed);
     setInputValue("");
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Enter") {
       event.preventDefault();
-      handleAddSkill(inputValue);
+      handleAddSkill();
     }
   };
 
@@ -74,7 +73,7 @@ export const SkillsFiltersInput = ({}: SkillsFiltersInputProps) => {
             w={34}
             h={30}
             aria-label="Добавить навык"
-            onClick={() => handleAddSkill(inputValue)}
+            onClick={handleAddSkill}
             style={{
               flexShrink: 0,
               cursor: "pointer",
@@ -85,7 +84,7 @@ export const SkillsFiltersInput = ({}: SkillsFiltersInputProps) => {
           </ActionIcon>
         </Group>
 
-        {skills && skills.length > 0 && (
+        {skills.length > 0 && (
           <Group gap={8} wrap="wrap">
             {skills.map((skill) => (
               <Pill
@@ -95,7 +94,7 @@ export const SkillsFiltersInput = ({}: SkillsFiltersInputProps) => {
                   "aria-label": `Удалить ${skill}`,
                   icon: <IconX size={12} stroke={3} />,
                 }}
-                onRemove={() => dispatch(removeSkills({ value: skill }))}
+                onRemove={() => onRemoveSkill(skill)}
                 pl={16}
                 pr={6}
                 styles={{

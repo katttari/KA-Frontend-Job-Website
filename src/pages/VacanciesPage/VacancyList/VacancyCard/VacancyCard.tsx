@@ -1,6 +1,6 @@
 import { Button, Card, Flex, Group, Stack, Text, Title } from "@mantine/core";
-import type { Vacancy } from "../../../../types/types";
-import { SpaceBadge } from "../SpaceBadge/SpaceBadge";
+import type { Vacancy } from "../../../../types/vacancy";
+import { SpaceBadge } from "./SpaceBadge";
 
 export interface VacancyCardProps {
   vacancy: Vacancy;
@@ -16,7 +16,7 @@ export const VacancyCard = ({ vacancy }: VacancyCardProps) => {
       radius="lg"
       w="100%"
       bg="var(--color-white)"
-      data-testid="product-card"
+      data-testid="vacancy-card"
       style={{ boxShadow: "0px 2px 16px rgba(28, 29, 31, 0.04)" }}
     >
       <Flex

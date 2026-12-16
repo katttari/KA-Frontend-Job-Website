@@ -1,6 +1,6 @@
 import { configureStore } from "@reduxjs/toolkit";
 import { useDispatch, useSelector } from "react-redux";
-import vacancyReducer from "../store/vacanciesSlice";
+import vacancyReducer from "./vacanciesSlice";
 
 export const store = configureStore({
   reducer: {

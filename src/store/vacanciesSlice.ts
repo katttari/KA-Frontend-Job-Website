@@ -1,12 +1,12 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import { getVacancies, type GetVacanciesParams } from "./getVacanciesThunk";
-import type { Pagination, Vacancy } from "../types/types";
+import { getVacancies } from "./getVacanciesThunk";
 import type { RootState } from "./store";
+import type { Pagination, Vacancy, VacancyFilters } from "../types/vacancy";
 
 interface VacancyState {
   pagination: Pagination | null;
   vacancies: Vacancy[];
-  filters: GetVacanciesParams;
+  filters: VacancyFilters;
   isLoading: boolean;
   error: string | null;
 }
@@ -42,13 +42,11 @@ const vacancySlice = createSlice({
       state.filters.page = 1;
     },
 
-    setSkills(state, action: PayloadAction<{ value: string }>) {
-      if (!state.filters.skills) {
-        state.filters.skills = [];
-      }
+    setSkill(state, action: PayloadAction<string>) {
+      const trimmed = action.payload.trim();
+      if (!trimmed) return;
 
-      const skill =
-        action.payload.value[0].toUpperCase() + action.payload.value.slice(1);
+      const skill = trimmed[0].toUpperCase() + trimmed.slice(1);
 
       if (!state.filters.skills.includes(skill)) {
         state.filters.skills.push(skill);
@@ -56,13 +54,9 @@ const vacancySlice = createSlice({
       }
     },
 
-    removeSkills(state, action: PayloadAction<{ value: string }>) {
-      if (!state.filters.skills) {
-        state.filters.skills = [];
-      }
-
+    removeSkill(state, action: PayloadAction<string>) {
       state.filters.skills = state.filters.skills.filter(
-        (item) => item !== action.payload.value,
+        (item) => item !== action.payload,
       );
       state.filters.page = 1;
     },
@@ -88,15 +82,26 @@ const vacancySlice = createSlice({
   },
 });
 
-export const { setPage, setSearch, setCity, setSkills, removeSkills } =
+export const { setPage, setSearch, setCity, setSkill, removeSkill } =
   vacancySlice.actions;
 
-export const selectVacanciesData = (state: RootState) => state.vacanciesData;
+export const selectVacancies = (state: RootState) =>
+  state.vacanciesData.vacancies;
+
+export const selectPagination = (state: RootState) =>
+  state.vacanciesData.pagination;
+
+export const selectIsLoading = (state: RootState) =>
+  state.vacanciesData.isLoading;
+
+export const selectError = (state: RootState) => state.vacanciesData.error;
 
 export const selectSkills = (state: RootState) =>
   state.vacanciesData.filters.skills;
 
 export const selectCity = (state: RootState) =>
   state.vacanciesData.filters.city;
+
+export const selectFilters = (state: RootState) => state.vacanciesData.filters;
 
 export default vacancySlice.reducer;

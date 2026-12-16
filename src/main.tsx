@@ -1,4 +1,4 @@
-import { MantineProvider } from "./providers/MaintineProvider.tsx";
+import { MantineProvider } from "./providers/MantineProvider.tsx";
 import "@mantine/core/styles.css";
 
 import { StrictMode } from "react";

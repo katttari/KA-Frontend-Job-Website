@@ -1,5 +1,5 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import type { FullDataJobs, Pagination, Vacancy } from "../types/types";
+import type { Pagination, Vacancy, FullDataJobs } from "../types/vacancy";
 
 export interface VacanciesResponse {
   pagination: Pagination;
@@ -23,22 +23,18 @@ export const getVacancies = createAsyncThunk<
 
     if (params?.page) {
       searchParams.set("page", String(params.page));
-      console.log('searchParams: "page"', searchParams.get("page"));
     }
 
     if (params?.search && params.search.trim()) {
       searchParams.set("search", params.search.trim());
-      console.log('searchParams: "search"', searchParams.get("search"));
     }
 
-    if (params?.city && params.city !== "all") {
+    if (params?.city) {
       searchParams.set("city", params.city);
-      console.log('searchParams: "city"', searchParams.get("city"));
     }
 
     if (params?.skills && params.skills.length > 0) {
       searchParams.set("skills", params.skills.join(","));
-      console.log('searchParams: "skills"', searchParams.getAll("skills"));
     }
 
     const queryString = searchParams.toString();
@@ -47,8 +43,6 @@ export const getVacancies = createAsyncThunk<
       : "https://kata-jobs.onrender.com/api/jobs";
 
     const response = await fetch(url);
-
-    // const response = await fetch("https://kata-jobs.onrender.com/api/jobs");
 
     if (!response.ok) {
       throw new Error("Ошибка сервера при загрузке данных");

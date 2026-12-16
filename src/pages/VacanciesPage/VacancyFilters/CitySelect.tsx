@@ -1,30 +1,26 @@
 import { Card, Select } from "@mantine/core";
 import { IconMapPin, IconSelector } from "@tabler/icons-react";
-import { useAppSelector, useAppDispatch } from "../../../../store/store";
-import { selectCity, setCity } from "../../../../store/vacanciesSlice";
 
-export interface CitySelectProps {}
+export interface CitySelectProps {
+  city: string;
+  onCityChange: (city: string) => void;
+}
 
-export const CitySelect = ({}: CitySelectProps) => {
-  const city = useAppSelector(selectCity);
-  const dispatch = useAppDispatch();
+const CITY_OPTIONS = [
+  { value: "", label: "Все города" },
+  { value: "Москва", label: "Москва" },
+  { value: "Санкт-Петербург", label: "Санкт-Петербург" },
+];
 
-  const handleSelect = (newCity: string | null) => {
-    dispatch(setCity(newCity ?? ""));
-  };
-
+export const CitySelect = ({ city, onCityChange }: CitySelectProps) => {
   return (
     <Card p={24} radius="lg" bg="var(--color-white)">
       <Select
         id="city-select"
         name="city"
         value={city}
-        onChange={handleSelect}
-        data={[
-          { value: "", label: "Все города" },
-          { value: "Москва", label: "Москва" },
-          { value: "Санкт-Петербург", label: "Санкт-Петербург" },
-        ]}
+        onChange={(value) => onCityChange(value ?? "")}
+        data={CITY_OPTIONS}
         placeholder="Все города"
         radius="md"
         size="md"

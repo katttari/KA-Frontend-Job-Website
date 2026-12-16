@@ -3,8 +3,6 @@ import { HeaderLogo } from "../../assets/HeaderLogo";
 import { AboutMeIcon } from "../../assets/AboutMeIcon";
 import { VacancyIcon } from "../../assets/VacancyIcon";
 
-export interface HeaderProps {}
-
 export const Header = () => {
   return (
     <Flex
