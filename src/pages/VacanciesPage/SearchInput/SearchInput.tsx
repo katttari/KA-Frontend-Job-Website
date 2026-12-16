@@ -35,7 +35,7 @@ export const SearchInput = () => {
         leftSection={<SearchIconInput />}
         fz={16}
         fw={400}
-        w={403}
+        style={{ flex: 1, minWidth: 0 }}
         styles={{
           input: {
             backgroundColor: "var(--mantine-color-body)",

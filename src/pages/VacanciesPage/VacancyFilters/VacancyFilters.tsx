@@ -28,7 +28,7 @@ export const VacancyFilters = () => {
   };
 
   return (
-    <Stack gap={16} w={316} style={{ flexShrink: 0 }}>
+    <Stack gap={16} w={{ base: "100%", sm: 316 }} style={{ flexShrink: 0 }}>
       <SkillsInput
         skills={skills ?? []}
         onAddSkill={handleAddSkill}

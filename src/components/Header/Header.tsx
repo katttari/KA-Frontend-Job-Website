@@ -30,7 +30,7 @@ export const Header = () => {
           px={4}
           fz={14}
           fw={500}
-          c={"var(--color-gray)"}
+          c={"var(--color-black1)"}
           rightSection={<VacancyIcon />}
           styles={{
             root: {
