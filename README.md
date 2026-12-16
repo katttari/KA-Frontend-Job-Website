@@ -1,75 +1,94 @@
-# React + TypeScript + Vite
+# KA Frontend Job Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Что было реализовано
 
-Currently, two official plugins are available:
+- Загрузка списка вакансий с API с отображением состояния загрузки и обработкой ошибок
+- Шапка сайта с логотипом и пунктами меню, закреплённая сверху при прокрутке страницы
+- Поиск вакансий по названию должности или компании по нажатию на кнопку «Найти» или Enter
+- Фильтрация вакансий по городу (все города, Москва, Санкт-Петербург)
+- Фильтрация вакансий по ключевым навыкам
+- Добавление новых навыков по нажатию на Enter или кнопку «+»
+- Удаление навыков по клику на крестик у тега
+- Карточки вакансий с названием должности, зарплатой, требуемым опытом, названием компании, городом и форматом работы
+- Бейджи формата работы («Можно удалённо», «Офис», «Гибрид»)
+- Пагинация списка вакансий
+- Отображение сообщения при отсутствии подходящих вакансий
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Стек
 
-## React Compiler
+- React, TypeScript, Vite
+- Redux Toolkit, React Redux
+- Mantine
+- Tabler Icons
+- SCSS Modules
+- Fetch API (запросы к серверу)
+- GitHub Pages (деплой)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Запуск
 
-## Expanding the ESLint configuration
+Установка зависимостей и запуск проекта:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Сборка проекта:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run build
 ```
+
+Предпросмотр сборки:
+
+```bash
+npm run preview
+```
+
+Проверка кода:
+
+```bash
+npm run lint
+```
+
+## Структура проекта
+
+Проект организован по компонентному подходу. Компоненты, относящиеся к конкретной странице, хранятся рядом с ней. Общие компоненты приложения вынесены в отдельную директорию.
+
+```text
+src/
+  assets/                    # иконки и логотип
+  components/                # общие компоненты приложения
+    Header/                  # шапка сайта
+  pages/
+    VacanciesPage/           # страница со списком вакансий
+      SearchInput/           # поиск вакансий
+      VacancyFilters/        # фильтры по городу и навыкам
+      VacancyList/           # список вакансий и пагинация
+        VacancyCard/         # карточка вакансии и бейдж формата работы
+  providers/                 # провайдер и настройка темы Mantine
+  store/                     # Redux-хранилище, слайс, селекторы и thunk
+  types/                     # TypeScript-типы и интерфейсы
+  App.tsx                    # корневой компонент приложения
+  main.tsx                   # точка входа
+```
+
+## Управление состоянием
+
+Для управления глобальным состоянием приложения используется Redux Toolkit.
+
+- `store.ts` — настройка хранилища и типизированных хуков `useAppDispatch` и `useAppSelector`
+- `vacanciesSlice.ts` — хранение списка вакансий, фильтров, данных пагинации, состояния загрузки и ошибок, а также логика их изменения
+- `getVacanciesThunk.ts` — асинхронная загрузка вакансий с помощью `createAsyncThunk`
+
+## Принятые решения
+
+- Список вакансий, применённые фильтры и данные пагинации хранятся в Redux
+- Вводимый текст поиска и нового навыка хранится в локальном состоянии компонентов с помощью `useState`
+- Загрузка вакансий происходит при первоначальном открытии страницы и изменении параметров фильтрации или номера страницы
+- При изменении поискового запроса, города или списка навыков пагинация сбрасывается на первую страницу
+- При первоначальной загрузке страницы установлены навыки JavaScript, React, Redux и Python
+- Проверка дублирования навыков выполняется в reducer
+- Пустые параметры фильтрации не добавляются в запрос к API
+- Карточка вакансии, бейдж формата работы и компонент пагинации получают данные через props
+- Цветовая схема приложения настроена через `MantineProvider` и CSS-переменные
