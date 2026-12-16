@@ -13,7 +13,6 @@ export const VacancyCityTabs = () => {
       radius="xs"
       orientation="horizontal"
       color="var(--color-primary)"
-      mb={24}
       classNames={{ list: styles.cityTabs }}
     >
       <Tabs.List>

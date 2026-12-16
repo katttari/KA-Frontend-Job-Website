@@ -17,13 +17,7 @@ export const VacanciesPage = () => {
   }, [dispatch, filters]);
 
   return (
-    <Flex
-      direction="column"
-      w="100%"
-      // px={20}
-      // px={216}
-      gap={32}
-    >
+    <Flex direction="column" w="100%" gap={32}>
       <Flex
         direction={{ base: "column", sm: "row" }}
         justify="space-between"
@@ -56,26 +50,21 @@ export const VacanciesPage = () => {
 
       <Divider color="var(--color-ultra-light)" size={1} />
 
-      <Flex
-        direction={{ base: "column", sm: "row" }}
-        align={{ base: "center", sm: "flex-start" }}
-        w="100%"
-        maw={1048}
-        mx="auto"
-        px={20}
-        gap={24}
-      >
-        <VacancyFilters />
-
-        <Stack
-          gap={16}
-          w={{ base: "100%", sm: 316 }}
-          style={{ flex: 1, minWidth: 0 }}
-        >
+      <Stack w="100%" maw={1048} mx="auto" px={20} gap={24}>
+        <Flex pl={{ base: 0, sm: 340 }}>
           <VacancyCityTabs />
+        </Flex>
+
+        <Flex
+          direction={{ base: "column", sm: "row" }}
+          align={{ base: "stretch", sm: "flex-start" }}
+          w="100%"
+          gap={24}
+        >
+          <VacancyFilters />
           <VacancyList />
-        </Stack>
-      </Flex>
+        </Flex>
+      </Stack>
     </Flex>
   );
 };
