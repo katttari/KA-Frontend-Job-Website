@@ -1,6 +1,8 @@
-import { Flex } from "@mantine/core";
+import { Flex, Text } from "@mantine/core";
 import { Header } from "./components/Header/Header";
 import { VacanciesPage } from "./pages/VacanciesPage/VacanciesPage";
+import { AboutVacancyPage } from "./pages/AboutVacancyPage/AboutVacancyPage";
+import { Navigate, Route, Routes } from "react-router";
 
 function App() {
   return (
@@ -14,7 +16,19 @@ function App() {
       w="100%"
     >
       <Header />
-      <VacanciesPage />
+      <Routes>
+        <Route path="/" element={<Navigate to="/vacancies" replace />} />
+        <Route path="/vacancies" element={<VacanciesPage />} />
+        <Route path="/vacancies/:id" element={<AboutVacancyPage />} />
+        <Route
+          path="*"
+          element={
+            <Text ta="center" c="red.9">
+              Страница не найдена
+            </Text>
+          }
+        />
+      </Routes>
     </Flex>
   );
 }

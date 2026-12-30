@@ -1,9 +1,3 @@
-export interface FullDataJobs {
-  success: boolean;
-  pagination: Pagination;
-  jobs: Vacancy[];
-}
-
 export interface Pagination {
   currentPage: number;
   totalPages: number;
@@ -26,6 +20,13 @@ export interface Vacancy {
   experience: string;
 }
 
+export interface VacancyById extends Vacancy {
+  description: string;
+  about_company: string;
+}
+
+export type VacancySpace = "office" | "remote" | "hybrid";
+
 export interface VacancyFilters {
   page: number;
   search: string;
@@ -33,4 +34,4 @@ export interface VacancyFilters {
   skills: string[];
 }
 
-export type VacancySpace = "office" | "remote" | "hybrid";
+export const DEFAULT_SKILLS = ["JavaScript", "React", "Redux", "Python"];

@@ -1,12 +1,14 @@
 import { Button, Card, Flex, Group, Stack, Text, Title } from "@mantine/core";
-import type { Vacancy } from "../../../../types/vacancy";
+import type { Vacancy } from "../../types/vacancy";
 import { SpaceBadge } from "./SpaceBadge";
+import { Link } from "react-router";
 
 export interface VacancyCardProps {
   vacancy: Vacancy;
+  withButton: boolean;
 }
 
-export const VacancyCard = ({ vacancy }: VacancyCardProps) => {
+export const VacancyCard = ({ vacancy, withButton }: VacancyCardProps) => {
   const salary = vacancy.salary;
   const formattedSalary = salary.slice(0, -3) + " " + salary.slice(-3) + " ₽";
 
@@ -56,21 +58,25 @@ export const VacancyCard = ({ vacancy }: VacancyCardProps) => {
           </Text>
         </Stack>
 
-        <Button
-          variant="filled"
-          radius="sm"
-          size="sm"
-          fz={14}
-          fw={400}
-          color="dark.6"
-          styles={{
-            root: {
-              cursor: "pointer",
-            },
-          }}
-        >
-          Смотреть вакансию
-        </Button>
+        {withButton && (
+          <Button
+            component={Link}
+            to={`/vacancies/${vacancy.id}`}
+            variant="filled"
+            radius="sm"
+            size="sm"
+            fz={14}
+            fw={400}
+            color="dark.6"
+            styles={{
+              root: {
+                cursor: "pointer",
+              },
+            }}
+          >
+            Смотреть вакансию
+          </Button>
+        )}
       </Flex>
     </Card>
   );

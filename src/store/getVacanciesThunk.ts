@@ -1,5 +1,5 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import type { Pagination, Vacancy, FullDataJobs } from "../types/vacancy";
+import type { Pagination, Vacancy } from "../types/vacancy";
 
 export interface VacanciesResponse {
   pagination: Pagination;
@@ -11,6 +11,10 @@ export interface GetVacanciesParams {
   search?: string;
   city?: string;
   skills?: string[];
+}
+
+export interface FullDataJobs extends VacanciesResponse {
+  success: boolean;
 }
 
 export const getVacancies = createAsyncThunk<

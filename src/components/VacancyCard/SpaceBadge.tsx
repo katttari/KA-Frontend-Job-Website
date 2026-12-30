@@ -1,5 +1,5 @@
 import { Badge } from "@mantine/core";
-import type { VacancySpace } from "../../../../types/vacancy";
+import type { VacancySpace } from "../../types/vacancy";
 import {
   isKnownSpace,
   vacancySpaceStyles,

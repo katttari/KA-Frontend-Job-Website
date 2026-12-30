@@ -2,6 +2,7 @@ import { Box, Button, Flex, Group } from "@mantine/core";
 import { HeaderLogo } from "../../assets/HeaderLogo";
 import { AboutMeIcon } from "../../assets/AboutMeIcon";
 import { VacancyIcon } from "../../assets/VacancyIcon";
+import { Link } from "react-router";
 
 export const Header = () => {
   return (
@@ -21,7 +22,9 @@ export const Header = () => {
       }}
     >
       <Group justify="flex-start" style={{ flex: 1 }}>
-        <HeaderLogo />
+        <Link to={`/vacancies/`}>
+          <HeaderLogo />
+        </Link>
       </Group>
 
       <Group gap={24} wrap="nowrap" style={{ flexShrink: 0 }}>

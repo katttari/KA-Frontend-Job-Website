@@ -1,23 +1,64 @@
 import { Flex, Stack, Title, Group, Text, Divider } from "@mantine/core";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { getVacancies } from "../../store/getVacanciesThunk";
-import { useAppSelector, useAppDispatch } from "../../store/store";
-import { selectFilters } from "../../store/vacanciesSlice";
+import { useAppDispatch } from "../../store/store";
+import { setFilters } from "../../store/vacanciesSlice";
 import { SearchInput } from "./SearchInput/SearchInput";
 import { VacancyFilters } from "./VacancyFilters/VacancyFilters";
 import { VacancyList } from "./VacancyList/VacancyList";
 import { VacancyCityTabs } from "./VacancyCityTabs/VacancyCityTabs";
+import {
+  DEFAULT_SKILLS,
+  type VacancyFilters as VacancyFiltersType,
+} from "../../types/vacancy";
+import { useSearchParams } from "react-router";
 
 export const VacanciesPage = () => {
-  const filters = useAppSelector(selectFilters);
   const dispatch = useAppDispatch();
+  const [searchParams, setSearchParams] = useSearchParams();
+  
+  const pageParam = Number(searchParams.get("page"));
+  const isInvalidPage = searchParams.has("page") && pageParam <= 1;
+
+  const vacancyFiltersURL = useMemo<VacancyFiltersType>(() => {
+    const skillsParam = searchParams.get("skills");
+
+    return {
+      search: searchParams.get("search") ?? "",
+      city: searchParams.get("city") ?? "",
+      page: pageParam > 0 ? pageParam : 1,
+      skills:
+        skillsParam !== null
+          ? skillsParam
+              .split(",")
+              .map((skill) => skill.trim())
+              .filter(Boolean)
+          : DEFAULT_SKILLS,
+    };
+  }, [searchParams, pageParam]);
 
   useEffect(() => {
-    dispatch(getVacancies(filters));
-  }, [dispatch, filters]);
+    if (isInvalidPage) {
+      const params = new URLSearchParams(searchParams);
+
+      params.delete("page");
+
+      setSearchParams(params, { replace: true });
+      return;
+    }
+
+    dispatch(setFilters(vacancyFiltersURL));
+    dispatch(getVacancies(vacancyFiltersURL));
+  }, [
+    dispatch,
+    vacancyFiltersURL,
+    isInvalidPage,
+    searchParams,
+    setSearchParams,
+  ]);
 
   return (
-    <Flex direction="column" w="100%" gap={32}>
+    <Flex direction="column" w="100%" gap={24}>
       <Flex
         direction={{ base: "column", sm: "row" }}
         justify="space-between"

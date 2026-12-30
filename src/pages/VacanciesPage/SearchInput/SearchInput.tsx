@@ -1,16 +1,33 @@
 import { Button, Input } from "@mantine/core";
 import { SearchIconInput } from "../../../assets/SearchIconInput";
-import { useState } from "react";
-import { useAppDispatch } from "../../../store/store";
-import { setSearch } from "../../../store/vacanciesSlice";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router";
 
 export const SearchInput = () => {
-  const dispatch = useAppDispatch();
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  const [inputValue, setInputValue] = useState<string>("");
+  const inputValueURL = searchParams.get("search") ?? "";
+
+  const [inputValue, setInputValue] = useState<string>(inputValueURL);
+
+  useEffect(() => {
+    setInputValue(inputValueURL);
+  }, [inputValueURL]);
 
   const handleSearch = () => {
-    dispatch(setSearch(inputValue.trim()));
+    const trimmed = inputValue.trim();
+
+    setSearchParams((prev) => {
+      const inputSearchParams = new URLSearchParams(prev);
+
+      trimmed
+        ? inputSearchParams.set("search", trimmed)
+        : inputSearchParams.delete("search");
+
+      inputSearchParams.delete("page");
+
+      return inputSearchParams;
+    });
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
